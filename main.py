@@ -17,7 +17,9 @@ ENTRY = (
 
 def main():
     assert 1 <= len(ENTRY) <= 200, len(ENTRY)
-    assert "\n" not in ENTRY
+    assert len(ENTRY) == 123, len(ENTRY)
+    assert ENTRY.strip() == ENTRY
+    assert "\n" not in ENTRY and "\r" not in ENTRY
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as fh:
         fh.write(ENTRY)
